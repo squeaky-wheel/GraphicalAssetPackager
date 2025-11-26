@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BufferDataFileDoesNotExist" xml:space="preserve">
+    <value>The file, containing buffer data - does not exist.</value>
+  </data>
+  <data name="BufferDataFilePathNotFoundMessage" xml:space="preserve">
+    <value>Unable to find the path to the file containing buffer data.</value>
+  </data>
+  <data name="DataUrlUnsupportedMessage" xml:space="preserve">
+    <value>The glTF contains at least one buffer with a Data URL. Those are not supported.</value>
+  </data>
+  <data name="DeclaredAndReadBufferDataLengthMismatch" xml:space="preserve">
+    <value>The length of the read buffer data mismatches the length declared in .gltf file.</value>
+  </data>
+  <data name="DroppedUnsupportedFile" xml:space="preserve">
+    <value>Dragged and dropped unsupported file.</value>
+  </data>
+  <data name="DroppedUnsupportedFiles" xml:space="preserve">
+    <value>Dragged and dropped unsupported files.</value>
+  </data>
+  <data name="GraphicalAssetPackageFileCreated" xml:space="preserve">
+    <value>Created the graphical asset package file.</value>
+  </data>
+  <data name="GraphicalAssetPackageFileCreationCancelled" xml:space="preserve">
+    <value>Creation of the graphical asset package file cancelled.</value>
+  </data>
+  <data name="GraphicalAssetPackageFileCreationFailed" xml:space="preserve">
+    <value>Creation of the graphical asset package file failed.</value>
+  </data>
+  <data name="ListOfGLTFRelatedFilePathsContainsMoreThanOneGLTFFile" xml:space="preserve">
+    <value>The list of glTF-related files contains more than one glTF file. Only packaging of one glTF file at a time is supported.</value>
+  </data>
+  <data name="ListOfGLTFRelatedFilePathsContainsNoGLTFFiles" xml:space="preserve">
+    <value>The list of glTF-related files contains no glTF files.</value>
+  </data>
+  <data name="ListOfGLTFRelatedFilePathsContainsUnsupportedFile" xml:space="preserve">
+    <value>The list of glTF-related files contains unsupported file.</value>
+  </data>
+  <data name="ListOfGLTFRelatedFilePathsContainsUnsupportedFiles" xml:space="preserve">
+    <value>The list of glTF-related files contains unsupported files.</value>
+  </data>
+  <data name="ListOfGLTFRelatedFilePathsEmpty" xml:space="preserve">
+    <value>The list of glTF-related files is empty.</value>
+  </data>
+  <data name="NegativeGLTFBufferSize" xml:space="preserve">
+    <value>The size of the buffer, specified in the glTF, is negative.</value>
+  </data>
+  <data name="PackagingOnNonLittleEndianPlatformUnsupported" xml:space="preserve">
+    <value>The platform is non-little-endian. Packaging on such platform is unsupported.</value>
+  </data>
+  <data name="RequestedAdditionOfAlreadyAddedGLTFFile" xml:space="preserve">
+    <value>Requested addition of the already added file.</value>
+  </data>
+  <data name="RequestedAdditionOfAlreadyAddedGLTFFiles" xml:space="preserve">
+    <value>Requested addition of the already added files.</value>
+  </data>
+  <data name="RequestingGraphicalAssetPackageFileCreationCancellation" xml:space="preserve">
+    <value>Requesting cancellation of graphical asset package file creation.</value>
+  </data>
+  <data name="SupportedFileFormats" xml:space="preserve">
+    <value>Supported file formats: '.gltf', '.bin'</value>
+  </data>
+  <data name="TheProgramPackagesGLTFFiles" xml:space="preserve">
+    <value>The program packages glTF files with external buffers.</value>
+  </data>
+  <data name="ToAddFilesDragDropOrUseButton" xml:space="preserve">
+    <value>To add files - drag and drop them into the window or use the 'Add Files' button.</value>
+  </data>
+  <data name="WillNotPackageBecauseOfSizeLimit" xml:space="preserve">
+    <value>Will not create the package as it would exceed the size limit.</value>
+  </data>
+</root>

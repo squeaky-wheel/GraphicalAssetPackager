@@ -1,0 +1,2 @@
+﻿One external buffer.
+The buffer exceeds the length, declared in glTF file, by 1 byte.

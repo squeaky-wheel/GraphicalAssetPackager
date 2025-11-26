@@ -1,0 +1,176 @@
+﻿/*	glTF explicitly defines the endianness of binary data as little endian.		*/
+/*	Ensure the rest of the package is little endian.							*/
+
+/*	If the size of the file exceeds max value of u32 - notify and terminate.	*/
+
+Header:
+	Magic number "HEAD" (u32)
+	File format version number (u32)
+	Reserved (u32)
+	Reserved (u32)
+	Offset to the table of contents of the buffers from the start of the file (u32)
+
+Buffers:
+	Magic number "BUFF" (u32)
+	Buffer data /* Aligned. Ready to be memcpy()d to GPU memory. */
+
+Table of contents of the buffers:
+	Magic number "TOC_" (u32)
+	Number of entries in the table of contents (u32)
+
+	The size, in bytes, of the data of the entry (u32)		
+	Buffer = 1 (graphical asset package content type) (u8)
+		The index of the buffer. (u32)		
+		The offset from the start of the file to the buffer. (u32)
+		The size of the buffer in bytes. (u32)	
+	
+	The size, in bytes, of the data of the entry (u32)		
+	BufferView = 2 (graphical asset package content type) (u8)
+		The index of the buffer. (u32)
+		The offset into the buffer in bytes. (u32)
+		The size of the buffer view in bytes. (u32)
+		The stride defined? (u8) /* 0 - no, 1 - yes */
+		The stride, in bytes. (u32)
+		The target defined? (u8) /* 0 - no, 1 - yes */
+		The target that the GPU buffer should be bound to. (s32)
+	
+	The size, in bytes, of the data of the entry (u32)		
+	Accessor = 3 (graphical asset package content type) (u8)
+		The index of the buffer view defined? (u8) /* 0 - no, 1 - yes */
+		The index of the buffer view (u32)
+		The offset relative to the start of the buffer view in bytes (u32)
+		The data type of the components of the accessor. (s32)
+
+		/* Specifies whether integer data values should be normalised (yes) to [0, 1] (for unsigned types) 	*/
+		/* or [-1, 1] (for signed types), or converted directly (no) when they are accessed.				*/
+		__
+		||
+		||
+		\/
+		Should normalise? (u8) /* 0 - no, 1 - yes */
+		The count of elements referenced by this accessor. (u32)
+		The data structure of the accessors' elements (scalars, vectors, or matrices). (s32)
+
+		/* Accessor min and accessor max properties are arrays that contain per-component	*/
+		/* minimum and maximum values, respectively. Those value are to be treated as		*/
+		/* having the same data type as accessors' component data type.						*/
+		/* Normalisation must not affect the values of the array.							*/
+		__
+		||
+		||
+		\/
+		The count of max values (u8)
+		Max values[] (component type)
+		The count of min values (u8)
+		Min values[] (component type)
+		Sparse data present? (u8) /* 0 - no, 1 - yes */
+		Sparse data:
+			The count of elements that will be affected by the substitution (u32)
+
+			/* Index array of size count that points to accessor attributes that deviate	*/
+			/* from their initialisation value. Indices must strictly increase.				*/
+			__
+			||
+			||
+			\/
+			Indices:
+
+				/* Refers to a buffer view that contains the indices of the elements which will be replaced. */
+				__
+				||
+				||
+				\/
+				The index of the buffer view (u32)
+				The offset relative to the start of the buffer view in bytes (u32)
+				Component type (s32)
+
+			/* Array of size count times number of components, storing the displaced accessor attributes		*/
+			/* pointed by indices. Substituted values must have the same componentType and number of components	*/
+			/* as the base accessor.																			*/
+			__
+			||
+			||
+			\/
+			Values:						
+				The index of the buffer view (u32) /* Refers to a bufferView that contains the actual data. */
+				The offset relative to the start of the buffer view in bytes (u32)
+	
+	The size, in bytes, of the data of the entry (u32)	
+	Mesh = 4 (graphical asset package content type) (u8)
+		Mesh name size in bytes (u32)
+		Mesh name (not zero terminated) ASCII (u8[])
+		The count of primitives (u32)
+		Primitives[]: /* An array of primitives, each defining geometry to be rendered with a material. */
+			Attribute count (u32)
+			Attributes[]:
+				Attribute name size in bytes (u32)
+				Attribute name (not zero terminated) ASCII (u8[])
+				Attribute value (u32) /* The index of the accessor containing attributes' data. */
+
+			The index of the accessor with vertex indices defined? (u8) /* 0 - no, 1 - yes */
+			The index of the accessor containing the vertex indices (u32)
+			The index of the material to apply to this primitive defined? (u8) /* 0 - no, 1 - yes */
+			The index of the material to apply to this primitive when rendering (u32)
+			The mode (type of primitives) (s32)
+			The count of morph target collections (u32)
+			Morph target collections[]:
+				The count of morph targets in the collection (u32)
+				Morph targets[]:
+					Morph target name size in bytes (u32)
+					Morph target name (not zero terminated) ASCII (u8[])
+					Morph target value (u32) /* The index of the accessor containing displacement data for each vertex. */
+
+		The count of weights (u32)
+		Weights[]: /* Array of weights to be applied to the Morph Targets. */
+			Weight (f32)
+
+	The size, in bytes, of the data of the entry (u32)
+	Material = 5 (graphical asset package content type) (u8)
+		Material name size in bytes (u32)
+		Material name (not zero terminated) ASCII (u8[])
+		Physically-based rendering metallic-roughness parameters defined? (u8) /* 0 - no, 1 - yes */
+
+		/* If undefined - default values are applicable:	*/
+		/* Base color factor: [1.0F,1.0F,1.0F,1.0F] (f32)	*/
+		/* Metalness: 1.0F (f32)							*/
+		/* Roughness: 1.0F (f32)							*/
+		__
+		||
+		||
+		\/
+		Physically-based rendering metallic-roughness parameters:
+			Materials' base color factor (f32[4]) /* Always 4 values. */
+			Base color texture defined? (u8) /* 0 - no, 1 - yes */
+			Base color texture:
+				The index of the texture (u32)
+				The index of textures' TEXCOORD attribute (used for texture coordinate mapping) (u32)
+
+			The factor for the metalness of the material (f32)
+			The factor for the roughness of the material (f32)
+			Metallic-roughness texture defined? (u8) /* 0 - no, 1 - yes */
+			The metallic-roughness texture:
+				The index of the texture (u32)
+				The index of textures' TEXCOORD attribute (used for texture coordinate mapping) (u32)				
+
+		The normal map texture defined? (u8) /* 0 - no, 1 - yes */
+		The normal map texture:
+			The index of the texture (u32)
+			The index of textures' TEXCOORD attribute (used for texture coordinate mapping) (u32)
+			The scalar parameter applied to each normal vector of the texture (f32)
+
+		The occlusion map texture defined? (u8) /* 0 - no, 1 - yes */
+		The occlusion map texture:
+			The index of the texture (u32)
+			The index of textures' TEXCOORD attribute (used for texture coordinate mapping) (u32)
+			The scalar multiplier controlling the amount of occlusion applied (f32)
+
+		The emissive map texture defined? (u8) /* 0 - no, 1 - yes */
+		The emissive map texture:
+			The index of the texture (u32)
+			The index of textures' TEXCOORD attribute (used for texture coordinate mapping) (u32)
+
+		The emissive color of the material defined? (u8) /* 0 - no, 1 - yes */
+		The emissive color of the material (f32[3]) /* Always 3 values. Default: [0,0,0] */
+		The alpha rendering mode of the material (s32)
+		The alpha cutoff value of the material (f32)
+		Is the material double sided? (u8) /* 0 - no, 1 - yes */

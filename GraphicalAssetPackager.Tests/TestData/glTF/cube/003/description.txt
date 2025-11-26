@@ -1,0 +1,1 @@
+﻿One external buffer and one data uri buffer.
